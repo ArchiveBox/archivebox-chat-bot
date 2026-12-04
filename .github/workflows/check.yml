@@ -16,10 +16,6 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Set up Node.js 26
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: '26'
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
         with:
@@ -51,10 +47,6 @@ jobs:
       COMPOSE_PROJECT_NAME: chatbot-ci
       CONSOLE_PORT: 5798
     steps:
-      - name: Set up Node.js 26
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: '26'
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
       - name: Login to Docker Hub
@@ -142,10 +134,6 @@ jobs:
       packages: write
       id-token: write
     steps:
-      - name: Set up Node.js 26
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: '26'
       - uses: actions/download-artifact@v4
         with:
           pattern: digest-*
