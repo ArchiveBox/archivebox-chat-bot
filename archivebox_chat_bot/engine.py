@@ -95,8 +95,12 @@ class Engine:
             json.dumps([self.connection.platform, identity.get("team_id"), user, source], sort_keys=True).encode()
         ).hexdigest()
         self.store.bind_identity(self.connection.id, role, fingerprint)
-        if role == "capture" and not self.store.meta("sealed_cursor:" + self.scope()):
-            self.store.set_meta("sealed_cursor:" + self.scope(), now())
+        if role == "capture":
+            scope = self.scope()
+            if not self.store.meta("sealed_cursor:" + scope):
+                started = now()
+                self.store.set_meta("sealed_since:" + scope, started)
+                self.store.set_meta("sealed_cursor:" + scope, started)
         return True
 
     async def start(self):
@@ -251,7 +255,8 @@ class Engine:
                         continue
                     if not self.settings.archivebox_token or not self.bots.get(job["payload"].get("role", "capture")):
                         break
-                    self.store.update(job["id"], "running")
+                    if not self.store.claim(job):
+                        continue
                     task = asyncio.create_task(self.process(job))
                     self.tasks.add(task)
                     self.active_jobs[job["id"]] = task
@@ -597,9 +602,18 @@ class Engine:
             or not self.bind_source("capture")
         ):
             return
-        cursor = self.store.meta("sealed_cursor:" + self.scope())
+        scope = self.scope()
+        cursor = self.store.meta("sealed_cursor:" + scope)
         # Fixed upper bound plus overlap handles captures finishing during pagination.
         lower = (datetime.fromisoformat(cursor) - timedelta(minutes=2)).isoformat()
+        # Existing destinations have only a cursor. Keep their outstanding poll
+        # window on upgrade. A fixed start also covers slow publication when
+        # downloaded_at precedes sealing by more than one poll.
+        since = self.store.meta("sealed_since:" + scope)
+        if not since:
+            since = lower
+            self.store.set_meta("sealed_since:" + scope, since)
+        started = datetime.fromisoformat(since)
         upper = now()
         offset = 0
         while True:
@@ -620,7 +634,13 @@ class Engine:
                     and snapshot.get("output_size") == 0
                 ):
                     continue
-                key = f"saved:{self.scope()}:{snapshot['id']}"
+                # Bulk edits also advance modified_at on already-sealed rows.
+                # Check the capture date before fetching a full manifest. Legacy
+                # imports can lack downloaded_at even when they have outputs.
+                captured = snapshot.get("downloaded_at") or snapshot["created_at"]
+                if datetime.fromisoformat(captured) < started:
+                    continue
+                key = f"saved:{scope}:{snapshot['id']}"
                 # Overlap polls revisit already queued/delivered captures. Fetch
                 # their potentially large manifests only for a new scoped job.
                 if self.store.has_job(key):
@@ -636,10 +656,10 @@ class Engine:
                     key,
                     "announcement",
                     {**snapshot, "connection": self.connection.id},
-                    scope=self.scope(),
+                    scope=scope,
                 )
             offset += len(page["items"])
             if not page["items"] or offset >= page["total_items"]:
                 break
-        self.store.set_meta("sealed_cursor:" + self.scope(), upper)
+        self.store.set_meta("sealed_cursor:" + scope, upper)
         self.error = ""

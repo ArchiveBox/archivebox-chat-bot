@@ -365,6 +365,20 @@ class Store:
             )
         return bool(cursor.rowcount)
 
+    def claim(self, job):
+        # The engine can yield after listing queued jobs. Claim only if the
+        # job is still queued, without decoding its frozen manifest again.
+        with self.db:
+            claimed = self.db.execute(
+                "UPDATE jobs SET state='running',error='',updated_at=? WHERE id=? AND state='queued'",
+                (now(), job["id"]),
+            ).rowcount
+        if claimed and (connection := job["payload"].get("connection")):
+            self.event(
+                "job", f"{job['kind']}: running", connection=connection, role=job["payload"].get("role", "capture")
+            )
+        return bool(claimed)
+
     def update(self, key, state, result=None, error=""):
         previous = self.get(key)
         with self.db:

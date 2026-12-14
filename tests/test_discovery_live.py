@@ -37,6 +37,9 @@ async def test_discovery_hydrates_only_new_scoped_announcements(tmp_path):
         snapshot = page["items"][0]
         assert snapshot["persona"] and snapshot["title"]
         assert any(result["output_files"] for result in snapshot["archiveresults"])
+        # The fixture may have been edited since capture (including by a
+        # previous run). Start these destinations before its actual download.
+        captured = snapshot["downloaded_at"] or snapshot["created_at"]
         archive._api.event_hooks["response"].append(record_response)
 
         for scope_number in range(2):
@@ -60,7 +63,7 @@ async def test_discovery_hydrates_only_new_scoped_announcements(tmp_path):
             engine.archive = archive
             engine.bots["capture"] = bot
             cursor = "sealed_cursor:" + engine.scope()
-            store.set_meta(cursor, snapshot["modified_at"])
+            store.set_meta(cursor, captured)
             traffic.clear()
             await engine.discover()
             key = f"saved:{engine.scope()}:{snapshot['id']}"
@@ -88,11 +91,26 @@ async def test_discovery_hydrates_only_new_scoped_announcements(tmp_path):
             assert incoming.empty()
         assert len(store.jobs(limit=10)) == 2
 
+        # A newly connected destination must not announce a historical capture
+        # when an edit advances modified_at without a new download.
+        connection.saved_channel = "#discovery-edits"
+        assert engine.bind_source("capture")
+        edited = await archive._request(
+            "PATCH", f"/api/v1/core/snapshot/{snapshot['id']}", json={"retry_at": snapshot["retry_at"]}
+        )
+        assert edited["modified_at"] > snapshot["modified_at"]
+        assert edited["downloaded_at"] == snapshot["downloaded_at"]
+        traffic.clear()
+        await engine.discover()
+        assert [url.path for url, _, _ in traffic] == ["/api/v1/core/snapshots"]
+        assert snapshot["id"] in {item["id"] for item in traffic[0][1]["items"]}
+        assert not store.has_job(f"saved:{engine.scope()}:{snapshot['id']}")
+
         # A real API mutation between the list response and detail read must
         # not announce a capture that is no longer sealed.
         connection.saved_channel = "#discovery-paused"
         key = f"saved:{engine.scope()}:{snapshot['id']}"
-        store.set_meta("sealed_cursor:" + engine.scope(), snapshot["modified_at"])
+        store.set_meta("sealed_cursor:" + engine.scope(), captured)
 
         async def pause_after_listing(response):
             if response.request.url.path == "/api/v1/core/snapshots":

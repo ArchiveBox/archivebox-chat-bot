@@ -3,6 +3,24 @@ import sqlite3
 from archivebox_chat_bot.store import Store
 
 
+def test_announcement_claim_respects_queue_changes(tmp_path):
+    store = Store(tmp_path)
+    try:
+        key = "saved:scope-a:capture"
+        assert store.enqueue(key, "announcement", {"connection": "slack"}, scope="scope-a")
+        (job,) = store.jobs("queued", scope="scope-a")
+        store.update(key, "ignored")
+        assert not store.claim(job)
+        assert store.get(key)["state"] == "ignored"
+        store.update(key, "queued")
+        assert store.claim(job)
+        assert not store.claim(job)
+        assert store.get(key)["state"] == "running"
+        assert [event["message"] for event in store.events()].count("announcement: running") == 1
+    finally:
+        store.close()
+
+
 def test_discovery_identity_lookup_never_reads_capture_payload(tmp_path):
     store = Store(tmp_path)
     try:
