@@ -10,6 +10,8 @@ import os
 from pathlib import Path
 from uuid import uuid4
 
+import pytest
+
 from archivebox_chat_bot.archivebox import ArchiveBox
 from archivebox_chat_bot.config import Connection, Settings
 from archivebox_chat_bot.connectors import TransportBot
@@ -35,6 +37,11 @@ async def test_discovery_hydrates_only_new_scoped_announcements(tmp_path):
         page = await archive.snapshots(status="sealed", with_archiveresults="true")
         assert page["total_items"] == 1
         snapshot = page["items"][0]
+        listing, batch_supported = await archive._snapshot_page(status="sealed")
+        assert listing["items"][0]["id"] == snapshot["id"]
+        expected_batch = os.environ.get("ARCHIVEBOX_TEST_SNAPSHOT_ID_BATCH")
+        if expected_batch is not None:
+            assert batch_supported == (expected_batch == "1")
         assert snapshot["persona"] and snapshot["title"]
         assert any(result["output_files"] for result in snapshot["archiveresults"])
         archive._api.event_hooks["response"].append(record_response)
@@ -69,10 +76,13 @@ async def test_discovery_hydrates_only_new_scoped_announcements(tmp_path):
             assert job["state"] == "queued"
             assert traffic[0][0].params.get("with_archiveresults") != "true"
             assert traffic[0][1]["items"][0]["archiveresults"] == []
-            assert [url.path for url, _, _ in traffic] == [
-                "/api/v1/core/snapshots",
-                f"/api/v1/core/snapshot/{snapshot['id']}",
-            ]
+            expected_hydration = (
+                "/api/v1/core/snapshots" if batch_supported else f"/api/v1/core/snapshot/{snapshot['id']}"
+            )
+            assert [url.path for url, _, _ in traffic] == ["/api/v1/core/snapshots", expected_hydration]
+            if batch_supported:
+                assert traffic[1][0].params["search"] == f"id__in:{snapshot['id']}"
+                assert traffic[1][0].params["with_archiveresults"] == "true"
             frozen_payload = job["payload"]
             for state in ("queued", "uncertain", "done"):
                 store.update(key, state)
@@ -88,14 +98,37 @@ async def test_discovery_hydrates_only_new_scoped_announcements(tmp_path):
             assert incoming.empty()
         assert len(store.jobs(limit=10)) == 2
 
-        # A real API mutation between the list response and detail read must
+        if batch_supported:
+            connection.saved_channel = "#discovery-no-query-confirmation"
+            cursor = "sealed_cursor:" + engine.scope()
+            store.set_meta(cursor, snapshot["modified_at"])
+
+            async def remove_batch_response_header(response):
+                if response.request.url.params.get("search_mode") == "query":
+                    del response.headers["X-ArchiveBox-Snapshot-ID-Query"]
+
+            archive._api.event_hooks["response"].append(remove_batch_response_header)
+            try:
+                traffic.clear()
+                with pytest.raises(RuntimeError, match="did not confirm the snapshot ID query"):
+                    await engine.discover()
+                assert [url.path for url, _, _ in traffic] == ["/api/v1/core/snapshots"] * 2
+                assert store.meta(cursor) == snapshot["modified_at"]
+                assert not store.has_job(f"saved:{engine.scope()}:{snapshot['id']}")
+            finally:
+                archive._api.event_hooks["response"].remove(remove_batch_response_header)
+
+        # A real API mutation between the list response and hydration must
         # not announce a capture that is no longer sealed.
         connection.saved_channel = "#discovery-paused"
         key = f"saved:{engine.scope()}:{snapshot['id']}"
         store.set_meta("sealed_cursor:" + engine.scope(), snapshot["modified_at"])
 
         async def pause_after_listing(response):
-            if response.request.url.path == "/api/v1/core/snapshots":
+            if (
+                response.request.url.path == "/api/v1/core/snapshots"
+                and response.request.url.params.get("with_archiveresults") != "true"
+            ):
                 paused = await archive._request(
                     "PATCH", f"/api/v1/core/snapshot/{snapshot['id']}", json={"status": "paused"}
                 )
@@ -139,7 +172,8 @@ async def test_discovery_hydrates_only_new_scoped_announcements(tmp_path):
             traffic.clear()
             await engine.discover()
             assert not store.has_job(f"saved:{engine.scope()}:{untouched_id}")
-            assert all(url.path != f"/api/v1/core/snapshot/{untouched_id}" for url, _, _ in traffic)
+            assert [url.path for url, _, _ in traffic] == ["/api/v1/core/snapshots"]
+            assert traffic[0][0].params.get("with_archiveresults") != "true"
             assert store.get(key)["state"] == "queued"
         finally:
             await archive._request("DELETE", f"/api/v1/core/snapshot/{untouched_id}")

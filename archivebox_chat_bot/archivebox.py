@@ -50,6 +50,9 @@ class ArchiveBox:
         return response.json() if response.status_code != 204 else None
 
     async def _request(self, method: str, path: str, **kwargs):
+        return self._response(await self._send(method, path, **kwargs))
+
+    async def _send(self, method: str, path: str, **kwargs) -> httpx.Response:
         headers = {"Authorization": f"Bearer {self.settings.archivebox_token}"}
         response = await self._api.request(
             method,
@@ -83,7 +86,7 @@ class ArchiveBox:
                 self.api_url = f"{target.scheme}://{target.netloc}{configured.path.rstrip('/')}"
                 self._api.cookies.clear()
                 response = await self._api.request(method, self.api_url + path, headers=headers, **kwargs)
-        return self._response(response)
+        return response
 
     async def check(self) -> dict:
         # Checking a protected endpoint verifies administrator authorization too.
@@ -136,10 +139,15 @@ class ArchiveBox:
         return snapshots
 
     async def snapshots(self, **params) -> dict:
-        page = await self._request("GET", "/api/v1/core/snapshots", params=params)
+        page, _ = await self._snapshot_page(**params)
+        return page
+
+    async def _snapshot_page(self, **params) -> tuple[dict, bool]:
+        response = await self._send("GET", "/api/v1/core/snapshots", params=params)
+        page = self._response(response)
         if not isinstance(page, dict) or not isinstance(page.get("items"), list):
             raise TypeError("ArchiveBox returned an invalid snapshot page")
-        return page
+        return page, response.headers.get("X-ArchiveBox-Snapshot-ID-Query") == "id__in"
 
     async def search(self, query: str) -> list[dict]:
         query = query.strip()

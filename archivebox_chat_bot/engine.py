@@ -603,13 +603,14 @@ class Engine:
         upper = now()
         offset = 0
         while True:
-            page = await self.archive.snapshots(
+            page, supports_id_query = await self.archive._snapshot_page(
                 status="sealed",
                 modified_at__gte=lower,
                 modified_at__lt=upper,
                 limit=100,
                 offset=offset,
             )
+            pending = {}
             for snapshot in page["items"]:
                 # Cancellation seals untouched queued rows too. They have no
                 # capture to announce, and fetching their empty manifest for
@@ -621,16 +622,38 @@ class Engine:
                 ):
                     continue
                 key = f"saved:{self.scope()}:{snapshot['id']}"
-                # Overlap polls revisit already queued/delivered captures. Fetch
-                # their potentially large manifests only for a new scoped job.
-                if self.store.has_job(key):
-                    continue
-                snapshot = await self.archive._request(
-                    "GET", f"/api/v1/core/snapshot/{quote(str(snapshot['id']), safe='')}"
+                # Overlap polls revisit queued/delivered captures. Fetch their
+                # result metadata only for a new scoped job.
+                if not self.store.has_job(key):
+                    pending[str(snapshot["id"])] = key
+            snapshots = None
+            if pending and supports_id_query:
+                # Look up only the new IDs. A status filter can make the
+                # server scan its sealed index instead of seeking these IDs.
+                hydrated, confirms_id_query = await self.archive._snapshot_page(
+                    search_mode="query",
+                    search="id__in:" + ",".join(pending),
+                    with_archiveresults=True,
+                    limit=len(pending),
                 )
+                # An older replica can respond successfully without applying
+                # the query. Leave the cursor intact rather than skipping jobs.
+                if not confirms_id_query:
+                    raise RuntimeError("ArchiveBox did not confirm the snapshot ID query")
+                snapshots = {str(snapshot["id"]): snapshot for snapshot in hydrated["items"]}
+            for snapshot_id, key in pending.items():
+                if snapshots is None:
+                    # Stable ArchiveBox servers lacking the batch query still
+                    # support the individual read; choose before sending it.
+                    snapshot = await self.archive._request(
+                        "GET",
+                        f"/api/v1/core/snapshot/{quote(snapshot_id, safe='')}",
+                    )
+                else:
+                    snapshot = snapshots.get(snapshot_id)
                 # A capture can be reopened between the two reads. Its next
                 # sealing updates modified_at and makes it discoverable again.
-                if snapshot["status"] != "sealed":
+                if snapshot is None or snapshot["status"] != "sealed":
                     continue
                 self.store.enqueue(
                     key,
