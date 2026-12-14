@@ -1,0 +1,27 @@
+archivebox_chat_bot/store.py
+  s_aede334107d1c1::t_e400b3648f4e4a 368-381
+tests/local/test_discovery_jobs.py
+  s_aede334107d1c1::t_adbccc8aeef3db 6-23
+tests/test_discovery_live.py
+  s_aede334107d1c1::t_d83f302c53555e 40-42,66,113
+  s_aede334107d1c1::t_d4e056c16e2436 94-108
+archivebox_chat_bot/engine.py
+  s_aede334107d1c1::t_4f3fc7b6e10272 258-259
+  s_aede334107d1c1::t_e692dfb3fd537a 98-103,605-606,609-616,637-643,659,664
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d07f643ecc6679a108e1601da86f0713702054b5",
+  "prompts": {},
+  "sessions": {
+    "s_aede334107d1c1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27305-d3d7-7381-88da-f001ac97ba6c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
