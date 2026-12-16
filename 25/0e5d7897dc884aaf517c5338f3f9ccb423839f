@@ -1,0 +1,29 @@
+connectors/package.json
+  s_14a81addcc3034::t_e83743d813d2cb 23-27
+connectors/package-lock.json
+  s_e992494a266dfb::t_23ca9cfd72006c 1659-1661,1664,1667
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "250e5d7897dc884aaf517c5338f3f9ccb423839f",
+  "prompts": {},
+  "sessions": {
+    "s_14a81addcc3034": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a272da-a93e-7a50-9678-5a975c6579ff",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    },
+    "s_e992494a266dfb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21b00-614e-76e3-8c96-eb0b6a9dc69d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
