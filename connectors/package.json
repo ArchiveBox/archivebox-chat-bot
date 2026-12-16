@@ -20,6 +20,11 @@
     "chat": "4.41.1",
     "chat-adapter-baileys": "2.1.0"
   },
+  "overrides": {
+    "css-select@5": {
+      "css-what": "8.1.0"
+    }
+  },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "esbuild": "0.28.2",
