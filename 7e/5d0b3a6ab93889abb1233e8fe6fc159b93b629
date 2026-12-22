@@ -1,0 +1,53 @@
+.github/pages/base/chrome.css
+  s_b04ac69eb66b2e::t_77f5a608d31c97 1-158
+.github/pages/base/chrome.js
+  s_b04ac69eb66b2e::t_a929de09ea70e5 1-28
+.github/pages/base/footer-end.html
+  s_b04ac69eb66b2e::t_51dc294ccbe654 1-12
+.github/pages/base/footer-start.html
+  s_b04ac69eb66b2e::t_55b24772a35d30 1-13
+.github/pages/base/header.html
+  s_b04ac69eb66b2e::t_42dbd503313ad5 1-25
+.github/pages/build.sh
+  s_b04ac69eb66b2e::t_b59ff822cb1d64 1-12
+.github/pages/marquee.py
+  s_b04ac69eb66b2e::t_f1bdf62c2bff4f 1-126
+.github/pages/nav.html
+  s_b04ac69eb66b2e::t_7968d2d4d1572d 1-5
+.github/pages/site.json
+  s_b04ac69eb66b2e::t_a67d7661c3f769 1
+.github/pages/site.py
+  s_b04ac69eb66b2e::t_c26b955a8015cc 1-265
+.github/pages/verify.py
+  s_b04ac69eb66b2e::t_0cf791b113c428 1-311
+.github/workflows/deploy-publicsite.yml
+  s_b04ac69eb66b2e::t_5a3e402f42921b 1-47
+.gitignore
+  s_b04ac69eb66b2e::t_05b8cf9363c3ad 13
+publicsite/CNAME
+  s_b04ac69eb66b2e::t_758293483ecb86 1
+publicsite/assets/signal.svg
+  s_b04ac69eb66b2e::t_3a32fe64bc3224 1
+publicsite/index.html
+  s_b04ac69eb66b2e::t_66c2c960e7546b 1-245
+publicsite/install.js
+  s_b04ac69eb66b2e::t_f5b0653cba0919 1-72
+publicsite/styles.css
+  s_b04ac69eb66b2e::t_131f910f11039a 1-180
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7e5d0b3a6ab93889abb1233e8fe6fc159b93b629",
+  "prompts": {},
+  "sessions": {
+    "s_b04ac69eb66b2e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29d20-a616-7503-9762-3436572eee9f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
