@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ArchiveBox Agent · AI and chat bots for your web archive</title>
   <link rel="canonical" href="https://agent.archivebox.io/">
-  <meta name="description" content="Set up OpenCode in ArchiveBox, run a crawl from your browser and connect ArchiveBox Bot and ArchiveBox AI Bot to your chats.">
+  <meta name="description" content="Use ArchiveBox Agent in the OpenCode web UI, send tasks from chat, or automate archiving with the MCP server, SKILL.md and Rules Engine.">
   <meta property="og:image" content="https://agent.archivebox.io/assets/ai-agent-desktop.png">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="910">
@@ -19,44 +19,47 @@
   <main>
     <section class="hero">
       <div>
-        <p class="eyebrow">Powered by OpenCode</p>
         <h1>ArchiveBox <span>Agent</span></h1>
-        <p class="lead">Tell ArchiveBox what to save. Watch it browse, check the captures and ask questions about your collection.</p>
-        <div class="actions">
-          <a class="button primary" href="#setup">Set up AI <span aria-hidden="true">↓</span></a>
-          <a class="button" href="#chat">Connect a chat app</a>
-        </div>
+        <p class="lead">ArchiveBox has an AI agent built-in that can help you accomplish any archiving task, big or small.</p>
+        <nav class="ways" aria-label="Ways to use ArchiveBox Agent">
+          <a href="#agent">Web UI <span>Powered by OpenCode</span></a>
+          <a href="#chat">Chatbots <span>Slack, WhatsApp, Zulip &amp; more</span></a>
+          <a href="#tools">MCP server · SKILL.md · Rules Engine</a>
+        </nav>
       </div>
       <a class="shot" href="./assets/ai-agent-desktop.png" aria-label="Enlarge the OpenCode crawl">
         <img src="./assets/ai-agent-desktop.png" width="1440" height="910" alt="OpenCode running a Webb crawl alongside ArchiveBox’s live server browser">
       </a>
     </section>
 
-    <section class="walkthrough" id="setup" aria-label="Set up and use ArchiveBox AI">
-      <article>
-        <p class="eyebrow">01 &nbsp; / &nbsp; Server setup</p>
-        <h2>Connect a model</h2>
-        <p><a href="https://archivebox.io/#install">Install ArchiveBox</a> and create your admin account. Open <strong>Set up LLM API Keys</strong> and turn on <strong>Enable AI Features</strong>.</p>
-        <a class="shot" href="./assets/llm-desktop.png"><img src="./assets/llm-desktop.png" width="1600" height="1000" alt="First-time setup with ArchiveBox API key fields beside the OpenCode provider list"></a>
-        <p>Choose <strong>Connect</strong> beside a provider or enter an API key on the left and select <strong>Save settings</strong>. Then select <strong>Finish setup</strong>.</p>
-        <p>Already installed? Open <code>/admin/agent/</code> as a superuser to enable OpenCode in <strong>System Settings</strong> or change <strong>LLM Provider API Keys</strong>.</p>
-        <details><summary>Use a local model</summary><p>Enter your server’s <strong>OpenAI-compatible API URL</strong> and any required key. Set <strong>Default model</strong> to <code>openai-compatible/&lt;model ID&gt;</code> and save.</p></details>
-        <details><summary>Create a custom importer</summary><p>Open <strong>Admin → Importers → Create a custom importer</strong>. Give the Agent a starting URL and describe which links to collect, such as every issue in a newsletter archive.</p></details>
-        <details><summary>Connect another AI assistant</summary><p>Set your <a href="https://github.com/ArchiveBox/ArchiveBox/tree/dev/archivebox/mcp#usage">MCP client</a> to run <code>archivebox mcp</code> over stdio in your collection directory. For coding agents, use the <a href="https://github.com/ArchiveBox/ArchiveBox/blob/dev/skills/archivebox/SKILL.md">ArchiveBox skill</a>.</p></details>
-      </article>
-      <article id="agent">
-        <p class="eyebrow">02 &nbsp; / &nbsp; Agent</p>
-        <h2>Run your first crawl</h2>
-        <p>Open <strong>Agent → Start using Agent</strong>, choose a model in the chat box and give it a task. Select a tab under <strong>Server browsers</strong> to follow along.</p>
-        <blockquote>Archive NASA’s Pillars of Creation article and two related Webb images. Tag them <strong>webb</strong>, check the screenshots and link each snapshot.</blockquote>
-        <h3 id="extension">From the <a href="https://extension.archivebox.io/">browser extension</a></h3>
-        <p>Connect your server and open <a href="https://science.nasa.gov/missions/webb/nasas-webb-takes-star-filled-portrait-of-pillars-of-creation/">the NASA article</a>. In the popup, select the sparkles next to the persona, enter your task and press <strong>Send</strong>. Click the checkmark to open the session.</p>
-        <a class="shot popup" href="./assets/popup-ai-task-desktop.png"><img src="./assets/popup-ai-task-desktop.png" width="560" height="385" alt="ArchiveBox extension on NASA’s article with What should AI do with this capture? open"></a>
-      </article>
+    <section id="agent">
+      <p class="eyebrow">01 &nbsp; / &nbsp; Web UI</p>
+      <h2>Use Agent in ArchiveBox</h2>
+      <div class="walkthrough">
+        <article>
+          <h3>Chat with <a href="https://opencode.ai/">OpenCode</a></h3>
+          <p>Open <a href="http://admin.archivebox.localhost:5797/admin/agent/"><code>/admin/agent/</code></a> on your server, select <strong>Start using Agent</strong> and choose a model. Give Agent a task, then select a tab under <strong>Server browsers</strong> to watch it work.</p>
+          <blockquote>Archive NASA’s Pillars of Creation article and two related Webb images. Tag them <strong>webb</strong>, check the screenshots and link each snapshot.</blockquote>
+          <details><summary>Create a custom importer</summary><p>Open <strong>Admin → Importers → Create a custom importer</strong>. Give Agent a starting URL and describe which links to collect, such as every issue in a newsletter archive.</p></details>
+        </article>
+        <article id="extension">
+          <h3>Send a task from the <a href="https://extension.archivebox.io/">browser extension</a></h3>
+          <p>Connect your server and open <a href="https://science.nasa.gov/missions/webb/nasas-webb-takes-star-filled-portrait-of-pillars-of-creation/">the NASA article</a>. Select the sparkles next to the persona, enter your task and press <strong>Send</strong>. Click the checkmark to open the session.</p>
+          <a class="shot popup" href="./assets/popup-ai-task-desktop.png"><img src="./assets/popup-ai-task-desktop.png" width="560" height="385" alt="ArchiveBox extension on NASA’s article with What should AI do with this capture? open"></a>
+        </article>
+        <aside id="setup">
+          <a class="shot" href="./assets/llm-desktop.png"><img src="./assets/llm-desktop.png" width="1600" height="1000" alt="First-time setup with ArchiveBox API key fields beside the OpenCode provider list"></a>
+          <div>
+            <h3>Connect a model</h3>
+            <p>When you <a href="https://archivebox.io/#install">install ArchiveBox</a>, open <strong>Set up LLM API Keys → Enable AI Features</strong>. Select <strong>Connect</strong> beside a provider or enter an API key and select <strong>Save settings → Finish setup</strong>.</p>
+            <details><summary>Change providers or use a local model</summary><p>Open <strong>Agent → System Settings</strong> as a superuser to enable OpenCode and edit <strong>LLM Provider API Keys</strong>. For a local model, enter the <strong>OpenAI-compatible API URL</strong> and set <strong>Default model</strong> to <code>openai-compatible/&lt;model ID&gt;</code>.</p></details>
+          </div>
+        </aside>
+      </div>
     </section>
     <section id="chat">
-      <p class="eyebrow">03 &nbsp; / &nbsp; Chat quickstart</p>
-      <h2>Archive links from chat</h2>
+      <p class="eyebrow">02 &nbsp; / &nbsp; Chatbots</p>
+      <h2>Send links and tasks from chat</h2>
       <div class="bots">
         <p><strong>ArchiveBox Bot</strong> saves every link in a DM. Mention it in a thread to save links from the last 10 messages, or turn on <strong>Archive every link</strong> for a group.</p>
         <p><strong>ArchiveBox AI Bot</strong> runs tasks through your server’s Agent. Ask it to tag saved links, summarize a thread’s sources or check which captures failed.</p>
@@ -66,19 +69,22 @@
           <span class="install-window-controls" aria-hidden="true"><span></span><span></span><span></span></span>
           <span class="install-window-title">ArchiveBox Chat Bot — Quickstart</span>
         </div>
-        <div class="start">
-          <div>
-            <h3>Start the bot with Docker Compose</h3>
-            <pre><code>git clone https://github.com/ArchiveBox/archivebox-chat-bot.git
+        <details class="server">
+          <summary>Run the Chatbot Admin Console with Docker Compose</summary>
+          <div class="start">
+            <div>
+              <h3>Start the bot with Docker Compose</h3>
+              <pre><code>git clone https://github.com/ArchiveBox/archivebox-chat-bot.git
 cd archivebox-chat-bot
 docker compose pull
 docker compose up -d</code><button type="button" hidden>Copy</button></pre>
+            </div>
+            <div>
+              <h3>Connect your archive</h3>
+              <p>Open the <a href="http://localhost:5798/#settings" target="_blank" rel="noreferrer">Chatbot Admin Console</a> and set a password. In <strong>Settings → ArchiveBox server</strong>, enter a server URL reachable from Docker and an API key from <strong>ArchiveBox Admin → API Keys</strong>. Select <strong>Save &amp; check server</strong>.</p>
+            </div>
           </div>
-          <div>
-            <h3>Connect your archive</h3>
-            <p>Open the <a href="http://localhost:5798/">Chatbot Admin Console</a>, set a password and enter your server URL and an API key from <strong>Admin → API Keys</strong>. Use an address the container can reach.</p>
-          </div>
-        </div>
+        </details>
         <div class="install-tabs" aria-label="Chat platforms">
           <a class="install-tab" id="tab-slack" href="#slack"><img src="./logos/slack.png" alt="">Slack</a>
           <a class="install-tab" id="tab-discord" href="#discord"><img src="./logos/discord.svg" alt="">Discord</a>
@@ -96,139 +102,211 @@ docker compose up -d</code><button type="button" hidden>Copy</button></pre>
           <div>
             <h3>Slack</h3>
             <ol>
-              <li>Select <strong>Create Slack app</strong>, install it in your workspace and copy the Bot token (<code>xoxb-…</code>).</li>
-              <li>Create an App token (<code>xapp-…</code>) with <code>connections:write</code>. Paste both tokens and select <strong>Save &amp; connect</strong>. Invite the bot to a channel.</li>
-              <li>Install a second Slack app for AI. Mention it in a thread and ask it to summarize the links.</li>
+              <li><a href="__SLACK_CAPTURE_URL__" target="_blank" rel="noreferrer">Create ArchiveBox Bot in Slack</a>. Choose your workspace, review the prefilled permissions and select <strong>Create → Install to Workspace → Allow</strong>.</li>
+              <li>In <a href="https://api.slack.com/apps" target="_blank" rel="noreferrer">your Slack apps</a>, open <strong>ArchiveBox Bot → OAuth &amp; Permissions</strong>. Copy the <strong>Bot User OAuth Token</strong> (<code>xoxb-…</code>).</li>
+              <li>Under <strong>Basic Information → App-Level Tokens</strong>, select <strong>Generate Token and Scopes</strong>. Name it <code>ArchiveBox</code>, add <code>connections:write</code>, then <strong>Generate</strong> and copy the <code>xapp-…</code> token.</li>
+              <li>In <a href="http://localhost:5798/#connections" target="_blank" rel="noreferrer">Connections</a> → <strong>Slack → How to connect Slack</strong>, paste the <strong>Bot token</strong> and <strong>App token</strong>. Select <strong>Save &amp; connect</strong>.</li>
+              <li>DM a link to <code>@archivebox</code> and look in <strong>Saved URLs</strong>. To use a channel, run <code>/invite @archivebox</code> there.</li>
             </ol>
             <a href="https://github.com/ArchiveBox/archivebox-chat-bot#slack">Slack setup screenshots ↗</a>
           </div>
-          <a class="shot" href="./assets/slack-ai-task.jpg"><img src="./assets/slack-ai-task.jpg" alt="A Slack thread planning, tagging and verifying HTTP caching references" loading="lazy"></a>
+          <div>
+            <a class="shot" href="./assets/slack-ai-task.jpg"><img src="./assets/slack-ai-task.jpg" alt="A Slack thread planning, tagging and verifying HTTP caching references" loading="lazy"></a>
+            <p class="ai"><strong>ArchiveBox AI Bot</strong> <a href="__SLACK_AI_URL__" target="_blank" rel="noreferrer">Create ArchiveBox AI Bot in Slack</a>. Install the second app and paste its tokens under <strong>Slack → ArchiveBox AI Bot</strong>, then <a href="#trusted">give trusted people access</a> to <code>@archiveboxai</code>.</p>
+          </div>
         </section>
         <section class="install-panel" id="discord" aria-labelledby="tab-discord">
           <div>
             <h3>Discord</h3>
             <ol>
-              <li>Create an app in the <a href="https://discord.com/developers/applications">Developer Portal</a>. Open <strong>Bot → Reset Token</strong>, copy the token and enable <strong>Message Content Intent</strong>.</li>
-              <li>Paste the token, choose <strong>Find my bot → Add to Discord</strong>, select a server and save. Try <code>/archivebox search webb</code>.</li>
-              <li>Repeat with a second Discord app for AI. Ask it to verify the pages in a thread.</li>
+              <li>Open the <a href="https://discord.com/developers/applications" target="_blank" rel="noreferrer">Discord Developer Portal</a>. Select <strong>New Application</strong>, name it <strong>ArchiveBox Bot</strong> and choose <strong>Create</strong>.</li>
+              <li>Open <strong>Bot → Privileged Gateway Intents</strong>. Enable <a href="https://docs.discord.com/developers/events/gateway#enabling-privileged-intents" target="_blank" rel="noreferrer">Message Content Intent</a> and select <strong>Save Changes</strong>. Under <strong>Bot → Reset Token</strong>, confirm and copy the token.</li>
+              <li>In <a href="http://localhost:5798/#connections" target="_blank" rel="noreferrer">Connections</a> → <strong>Discord</strong>, paste the <strong>Discord bot token</strong>. Select <strong>Find my bot → Add to Discord</strong>, choose a server you manage and click <strong>Authorize</strong>.</li>
+              <li>Return to the console, click <strong>Refresh servers</strong>, select your <strong>Discord server</strong> and choose <strong>Save &amp; connect</strong>.</li>
+              <li>DM the bot a link. Check the <strong>Saved URLs</strong> channel for the snapshot.</li>
             </ol>
             <a href="https://github.com/ArchiveBox/archivebox-chat-bot#discord">Discord setup screenshots ↗</a>
           </div>
-          <a class="shot" href="./assets/discord-ai-task.jpg"><img src="./assets/discord-ai-task.jpg" alt="Discord AI Bot checking saved Python documentation in a thread" loading="lazy"></a>
+          <div>
+            <a class="shot" href="./assets/discord-ai-task.jpg"><img src="./assets/discord-ai-task.jpg" alt="Discord AI Bot checking saved Python documentation in a thread" loading="lazy"></a>
+            <p class="ai"><strong>ArchiveBox AI Bot</strong> Create a second Discord application named <strong>ArchiveBox AI Bot</strong>. Enable the same intent, authorize it on your server and <a href="#trusted">connect its token</a>.</p>
+          </div>
         </section>
         <section class="install-panel" id="telegram" aria-labelledby="tab-telegram">
           <div>
             <h3>Telegram</h3>
             <ol>
-              <li>Send <code>/newbot</code> to <a href="https://t.me/BotFather">@BotFather</a>. Paste the token in the console and select <strong>Save &amp; connect</strong>.</li>
-              <li>DM a link or add the bot to a group. For automatic capture, disable group privacy in BotFather and re-add the bot.</li>
-              <li>Create a second bot with BotFather for AI. DM it a question about your archive.</li>
+              <li>Open <a href="https://t.me/BotFather" target="_blank" rel="noreferrer">@BotFather</a> in Telegram, press <strong>Start</strong> and send <code>/newbot</code>. Name it <strong>ArchiveBox Bot</strong> and choose an available username ending in <code>bot</code>.</li>
+              <li>Copy the API token from BotFather’s reply. Open <a href="http://localhost:5798/#connections" target="_blank" rel="noreferrer">Connections</a> → <strong>Telegram</strong>, paste the token and select <strong>Save &amp; connect</strong>.</li>
+              <li>Follow the bot link in BotFather’s reply, press <strong>Start</strong> and send a URL. Check <strong>URLs saved</strong> in the console.</li>
+              <li>For automatic group capture, send <code>/setprivacy</code> to BotFather, select your bot and choose <a href="https://core.telegram.org/bots/features#privacy-mode" target="_blank" rel="noreferrer">Disable</a>. Re-add it to the group, send a message and reopen the connection to select the group.</li>
             </ol>
             <a href="https://github.com/ArchiveBox/archivebox-chat-bot#telegram">Telegram setup screenshots ↗</a>
           </div>
-          <a class="shot" href="./assets/telegram-capture.jpg"><img src="./assets/telegram-capture.jpg" alt="Saved links and screenshots returned to a Telegram group" loading="lazy"></a>
+          <div>
+            <a class="shot" href="./assets/telegram-capture.jpg"><img src="./assets/telegram-capture.jpg" alt="Saved links and screenshots returned to a Telegram group" loading="lazy"></a>
+            <p class="ai"><strong>ArchiveBox AI Bot</strong> Send <code>/newbot</code> again for <strong>ArchiveBox AI Bot</strong>. Choose a different username, <a href="#trusted">connect its token</a> and press <strong>Start</strong> in the new chat.</p>
+          </div>
         </section>
         <section class="install-panel" id="whatsapp" aria-labelledby="tab-whatsapp">
           <div>
             <h3>WhatsApp</h3>
             <ol>
-              <li>For direct messages, open <strong>Settings → Agents → Create an agent → View API key</strong> on your phone. Paste the key in the console.</li>
-              <li>For groups, choose QR pairing and save. Scan the code from <strong>Linked devices → Link a device</strong> and select conversations.</li>
-              <li>Use a separate agent key or linked account for AI. Ask for a plan before starting a crawl.</li>
+              <li>For personal DMs, open <a href="https://www.whatsapp.com/developer/WhatsApp-Agent-Platform-Developer-Manual.pdf#page=3" target="_blank" rel="noreferrer">Settings → Agents → Create an agent</a> on your primary phone. Name it <strong>ArchiveBox Bot</strong>.</li>
+              <li>In the new chat, tap <strong>View API key</strong> or <strong>Chat info → API key</strong>. Copy the key to <a href="http://localhost:5798/#connections" target="_blank" rel="noreferrer">Connections</a> → <strong>WhatsApp → WhatsApp agent API key</strong>. Select <strong>Save &amp; connect</strong>, then send the agent a link.</li>
+              <li>For groups, select <strong>Groups &amp; DMs · QR pairing</strong> under <strong>Connection type</strong> and choose <strong>Save &amp; connect</strong>. On the bot’s phone, open <strong>Settings</strong> or <strong>⋮ → <a href="https://faq.whatsapp.com/1317564962315842" target="_blank" rel="noreferrer">Linked Devices → Link a device</a></strong> and scan the console’s QR code.</li>
+              <li>Wait for <strong>Connected</strong>, add that account to your group and send a message. Reopen the connection to choose the group.</li>
             </ol>
             <a href="https://github.com/ArchiveBox/archivebox-chat-bot#whatsapp">WhatsApp setup screenshots ↗</a>
           </div>
-          <a class="shot" href="./assets/whatsapp-ai-plan.jpg"><img src="./assets/whatsapp-ai-plan.jpg" alt="WhatsApp AI Bot proposing a capture plan" loading="lazy"></a>
+          <div>
+            <a class="shot" href="./assets/whatsapp-ai-plan.jpg"><img src="./assets/whatsapp-ai-plan.jpg" alt="WhatsApp AI Bot proposing a capture plan" loading="lazy"></a>
+            <p class="ai"><strong>ArchiveBox AI Bot</strong> Create another <a href="https://faq.whatsapp.com/1050934623978152" target="_blank" rel="noreferrer">WhatsApp agent</a> for your own DMs or pair a separate account for groups. <a href="#trusted">Connect it as ArchiveBox AI Bot</a>.</p>
+          </div>
         </section>
         <section class="install-panel" id="signal" aria-labelledby="tab-signal">
           <div>
             <h3>Signal via Beeper</h3>
             <ol>
-              <li>Link Signal to Beeper Desktop or Server. In Beeper, open <strong>Settings → Integrations → Approved connections → +</strong> and allow sending.</li>
-              <li>Choose <strong>Beeper</strong> in the console. Enter the reachable Beeper URL and token, then <strong>Find my accounts → Signal</strong>. Select chats and enable <strong>Archive my own messages</strong> for Note to Self.</li>
-              <li>Connect a separate Signal account through Beeper for AI. Message it from your personal account.</li>
+              <li>Install <a href="https://www.beeper.com/download" target="_blank" rel="noreferrer">Beeper Desktop</a>, sign in and open <a href="https://help.beeper.com/chat-networks/signal" target="_blank" rel="noreferrer">Settings → Accounts → + → Signal → Connect</a>. On your phone, choose <strong>Signal → Linked Devices → Link a New Device</strong> and scan the QR code.</li>
+              <li>In Beeper <strong>Settings → Integrations</strong>, enable the API. Under <a href="https://developers.beeper.com/desktop-api/auth/" target="_blank" rel="noreferrer">Approved connections → +</a>, name the token <strong>ArchiveBox Bot</strong>, enable <strong>Allow sensitive actions</strong> for replies and copy the token.</li>
+              <li>For Docker, enable <a href="https://developers.beeper.com/desktop-api/advanced/remote-access/" target="_blank" rel="noreferrer">Advanced → Remote Access</a>. In <a href="http://localhost:5798/#connections" target="_blank" rel="noreferrer">Connections</a> → <strong>Beeper</strong>, enter the Beeper API URL reachable from Docker and the access token.</li>
+              <li>Choose <strong>Find my accounts → Signal</strong>, select conversations and click <strong>Save &amp; connect</strong>. For <strong>Note to Self</strong>, select that chat and enable <strong>Archive my own messages</strong>.</li>
+              <li>Send a URL in a selected chat and check <strong>URLs saved</strong>.</li>
             </ol>
             <a href="https://github.com/ArchiveBox/archivebox-chat-bot#beeper">Signal setup screenshots ↗</a>
           </div>
-          <a class="shot" href="./assets/signal-group-request-cabbage.png"><img src="./assets/signal-group-request-cabbage.png" alt="A Signal group requesting a capture through Beeper" loading="lazy"></a>
+          <div>
+            <a class="shot" href="./assets/signal-group-request-cabbage.png"><img src="./assets/signal-group-request-cabbage.png" alt="A Signal group requesting a capture through Beeper" loading="lazy"></a>
+            <p class="ai"><strong>ArchiveBox AI Bot</strong> Link a separate Signal account in Beeper and <a href="#trusted">connect it to the AI bot</a>.</p>
+          </div>
         </section>
         <section class="install-panel" id="imessage" aria-labelledby="tab-imessage">
           <div>
             <h3>iMessage</h3>
             <ol>
-              <li>Sign into Messages on a Mac and <a href="https://github.com/openclaw/imsg/blob/main/docs/install.md">install imsg</a>. Grant its host Full Disk Access and permission to automate Messages.</li>
-              <li>Set a mention name. For Docker, configure SSH to the Mac with a key, verified host and absolute path to <code>imsg</code>. Save and send a link in Messages.</li>
-              <li>Use a separate Messages account for AI and choose who can send it tasks.</li>
+              <li>On the bot’s Mac, sign in to Messages. <a href="https://github.com/openclaw/imsg/blob/main/docs/install.md" target="_blank" rel="noreferrer">Install imsg</a> with <code>brew install steipete/tap/imsg</code>. Run <code>command -v imsg</code> and copy the path.</li>
+              <li>In <strong>System Settings → Privacy &amp; Security</strong>, grant the app running imsg <a href="https://github.com/openclaw/imsg/blob/main/docs/permissions.md" target="_blank" rel="noreferrer">Full Disk Access</a> and allow it to control Messages under <strong>Automation</strong>.</li>
+              <li>For Docker, enable <a href="https://support.apple.com/guide/mac-help/allow-a-remote-computer-to-access-your-mac-mchlp1066/mac" target="_blank" rel="noreferrer">General → Sharing → Remote Login</a> for the bot’s Mac user. Mount its SSH key and verified <code>known_hosts</code> file read-only in the container, readable by UID 1000.</li>
+              <li>Open <a href="http://localhost:5798/#connections" target="_blank" rel="noreferrer">Connections</a> → <strong>iMessage → Advanced provider settings</strong>. Enter the <strong>imsg executable</strong> path. For Docker, fill in the Mac hostname, username and both SSH file paths inside the container.</li>
+              <li>Select <strong>Save &amp; connect</strong>, text a link to the Mac’s Messages account and check <strong>URLs saved</strong>.</li>
             </ol>
             <a href="https://github.com/ArchiveBox/archivebox-chat-bot#imessage">iMessage setup screenshots ↗</a>
           </div>
-          <a class="shot" href="./assets/imessage-permissions-setup.jpg"><img src="./assets/imessage-permissions-setup.jpg" alt="Full Disk Access settings on the Mac running imsg" loading="lazy"></a>
+          <div>
+            <a class="shot" href="./assets/imessage-permissions-setup.jpg"><img src="./assets/imessage-permissions-setup.jpg" alt="Full Disk Access settings on the Mac running imsg" loading="lazy"></a>
+            <p class="ai"><strong>ArchiveBox AI Bot</strong> <a href="#trusted">Connect ArchiveBox AI Bot</a> using a separate Mac and account.</p>
+          </div>
         </section>
         <section class="install-panel" id="messenger" aria-labelledby="tab-messenger">
           <div>
             <h3>Messenger</h3>
             <ol>
-              <li>Connect a <a href="https://developers.facebook.com/docs/messenger-platform/get-started">Facebook Page</a> with the Page access token, app secret and webhook verify token.</li>
-              <li>Register the HTTPS callback ending in <code>/connections/&lt;id&gt;/capture/webhook</code> and subscribe to messages. For personal groups, select an existing Matrix bridge.</li>
-              <li>Use a second Page and the <code>/ai/webhook</code> callback for AI.</li>
+              <li>Open <a href="https://developers.facebook.com/apps/" target="_blank" rel="noreferrer">Meta for Developers</a>, select <strong>Create App</strong> and add the <a href="https://developers.facebook.com/docs/messenger-platform/get-started" target="_blank" rel="noreferrer">Messenger use case</a>. Choose <strong>Customize → Messenger API Settings</strong>, add your Facebook Page and select <strong>Generate Token</strong>.</li>
+              <li>Copy the Page token and the <strong>App secret</strong> from <strong>App settings → Basic</strong>. In <a href="http://localhost:5798/#settings" target="_blank" rel="noreferrer">Settings</a> → <strong>Advanced connection settings</strong>, enter the console’s public HTTPS address under <strong>Public Chatbot Admin Console URL</strong>. Click <strong>Save &amp; check server</strong>.</li>
+              <li>Open <a href="http://localhost:5798/#connections" target="_blank" rel="noreferrer">Connections</a> → <strong>Messenger → Facebook Page</strong>. Paste both credentials, choose a <strong>Webhook verify token</strong> and click <strong>Save &amp; connect</strong>.</li>
+              <li>Reopen <strong>How to connect Messenger → Copy callback URL</strong>. In <a href="https://developers.facebook.com/docs/messenger-platform/webhooks" target="_blank" rel="noreferrer">Meta Webhooks</a>, enter the callback and matching verify token. Verify, subscribe the Page to <code>messages</code> and DM the Page a link.</li>
+              <li>To connect personal chats instead, choose <strong>Personal groups via Matrix</strong> and enter the <a href="https://docs.mau.fi/bridges/go/meta/authentication.html" target="_blank" rel="noreferrer">bridge account’s</a> homeserver, user ID and access token.</li>
             </ol>
             <a href="https://github.com/ArchiveBox/archivebox-chat-bot#messenger">Messenger setup screenshots ↗</a>
           </div>
-          <a class="shot" href="./assets/messenger-token-setup.jpg"><img src="./assets/messenger-token-setup.jpg" alt="Meta Page access token and webhook setup" loading="lazy"></a>
+          <div>
+            <a class="shot" href="./assets/messenger-token-setup.jpg"><img src="./assets/messenger-token-setup.jpg" alt="Meta Page access token and webhook setup" loading="lazy"></a>
+            <p class="ai"><strong>ArchiveBox AI Bot</strong> <a href="#trusted">Connect a second Page</a> with its own callback or a separate Matrix account for personal chats.</p>
+          </div>
         </section>
         <section class="install-panel" id="zulip" aria-labelledby="tab-zulip">
           <div>
             <h3>Zulip</h3>
             <ol>
-              <li>Create a <a href="https://zulip.com/help/add-a-bot-or-integration">Generic bot</a>. Copy its bot email and API key.</li>
-              <li>Enter the Zulip server URL, bot email and key. Save, add the bot to a channel and mention it in a topic.</li>
-              <li>Create a second Generic bot for AI. Send a DM or mention it in the same topic to follow up.</li>
+              <li>Open <a href="https://zulip.com/help/add-a-bot-or-integration" target="_blank" rel="noreferrer">Personal settings → Bots</a> in your Zulip organization. Select <strong>Add a new bot → Generic</strong>, name it <strong>ArchiveBox Bot</strong>, choose a username and create it.</li>
+              <li>Copy the bot’s <strong>Email</strong> and open <strong>Manage bot → <a href="https://zulip.com/api/api-keys" target="_blank" rel="noreferrer">API key</a></strong>. You can also download the bot configuration for its <code>site</code>, <code>email</code> and <code>key</code>.</li>
+              <li>Under <a href="http://localhost:5798/#connections" target="_blank" rel="noreferrer">Connections</a> → <strong>Zulip</strong>, enter the <strong>Zulip server URL</strong>, <strong>Bot email</strong> and <strong>Bot API key</strong>. Select <strong>Save &amp; connect</strong>.</li>
+              <li>DM a link to the bot and check <strong>URLs saved</strong>. Invite it to a channel to mention it in a topic.</li>
             </ol>
             <a href="https://github.com/ArchiveBox/archivebox-chat-bot#zulip">Zulip setup screenshots ↗</a>
           </div>
-          <a class="shot" href="./assets/zulip.jpg"><img src="./assets/zulip.jpg" alt="A saved ArchiveBox snapshot in a Zulip topic" loading="lazy"></a>
+          <div>
+            <a class="shot" href="./assets/zulip.jpg"><img src="./assets/zulip.jpg" alt="A saved ArchiveBox snapshot in a Zulip topic" loading="lazy"></a>
+            <p class="ai"><strong>ArchiveBox AI Bot</strong> Create a second <strong>Generic</strong> bot called <strong>ArchiveBox AI Bot</strong>, <a href="#trusted">connect its email and key</a> and invite it to the same channel.</p>
+          </div>
         </section>
         <section class="install-panel" id="irc" aria-labelledby="tab-irc">
           <div>
             <h3>IRC</h3>
             <ol>
-              <li>Enter the IRC server, port, TLS setting, channels and bot nickname. Add SASL credentials for a registered nickname.</li>
-              <li>Save and join the channel. Mention the bot after posting links, or send a private message with <code>/archivebox status</code> as plain text.</li>
-              <li>Connect another nickname for AI. Ask it to find and summarize a saved page.</li>
+              <li>Choose an IRC network and an unused bot nickname. On <a href="https://libera.chat/guides/connect" target="_blank" rel="noreferrer">Libera.Chat</a>, <a href="https://libera.chat/guides/registration" target="_blank" rel="noreferrer">register the nickname with NickServ</a>, confirm the email and disconnect the registration client.</li>
+              <li>In <a href="http://localhost:5798/#connections" target="_blank" rel="noreferrer">Connections</a> → <strong>IRC</strong>, enter <code>irc.libera.chat</code>, port <code>6697</code> and enable <strong>Use TLS</strong>. Enter the registered <strong>Bot nickname</strong> and list your channels under <strong>Channels to join</strong>, including each leading <code>#</code>.</li>
+              <li>Open <strong>Advanced provider settings</strong>. Enter the <a href="https://libera.chat/guides/sasl" target="_blank" rel="noreferrer">SASL</a> <strong>Account name</strong> and <strong>Account password</strong>. Choose <strong>Save &amp; connect</strong>.</li>
+              <li>In your IRC client, send <code>/msg your-bot-nick https://archivebox.io/</code> with your bot’s nickname. Check <strong>URLs saved</strong> on the IRC connection.</li>
             </ol>
             <a href="https://github.com/ArchiveBox/archivebox-chat-bot#irc">IRC setup screenshots ↗</a>
           </div>
-          <a class="shot" href="./assets/irc-ai.png"><img src="./assets/irc-ai.png" alt="ArchiveBox AI Bot answering from archived Python documentation in IRC" loading="lazy"></a>
+          <div>
+            <a class="shot" href="./assets/irc-ai.png"><img src="./assets/irc-ai.png" alt="ArchiveBox AI Bot answering from archived Python documentation in IRC" loading="lazy"></a>
+            <p class="ai"><strong>ArchiveBox AI Bot</strong> Register a second nickname and <a href="#trusted">connect its account</a> for <strong>ArchiveBox AI Bot</strong>. Mention that nickname in a joined channel to request a task.</p>
+          </div>
         </section>
         <section class="install-panel" id="beeper" aria-labelledby="tab-beeper">
           <div>
             <h3>Beeper</h3>
             <ol>
-              <li>Connect your networks in Beeper Desktop or Server. Create a token with sending access under <strong>Settings → Integrations → Approved connections → +</strong>.</li>
-              <li>Enter the Beeper URL reachable from Docker and paste the token. Select <strong>Find my accounts</strong>, choose a network and pick conversations.</li>
-              <li>Use a separate account for AI. Send it tasks from a trusted account on the same network.</li>
+              <li>Install <a href="https://www.beeper.com/download" target="_blank" rel="noreferrer">Beeper Desktop</a>, sign in, add your chat accounts and finish device verification. In <strong>Settings → Integrations</strong>, enable the <a href="https://developers.beeper.com/desktop-api/" target="_blank" rel="noreferrer">Beeper API</a>.</li>
+              <li>Open <a href="https://developers.beeper.com/desktop-api/auth/" target="_blank" rel="noreferrer">Approved connections → +</a>, name the token <strong>ArchiveBox Bot</strong>, enable <strong>Allow sensitive actions</strong> for replies and copy the token.</li>
+              <li>For Docker, enable <a href="https://developers.beeper.com/desktop-api/advanced/remote-access/" target="_blank" rel="noreferrer">Integrations → Advanced → Remote Access</a>. In <a href="http://localhost:5798/#connections" target="_blank" rel="noreferrer">Connections</a> → <strong>Beeper</strong>, enter the API URL reachable from Docker and paste the <strong>Beeper API access token</strong>.</li>
+              <li>Select <strong>Find my accounts</strong>, pick <strong>Account for this bot</strong> and choose <strong>Conversations this bot can use</strong>. Select <strong>Save &amp; connect</strong>.</li>
+              <li>Send a link from another account in a selected chat and check <strong>URLs saved</strong>.</li>
             </ol>
             <a href="https://github.com/ArchiveBox/archivebox-chat-bot#beeper">Beeper setup screenshots ↗</a>
           </div>
-          <a class="shot" href="./assets/signal-console-saved-cabbage.jpg"><img src="./assets/signal-console-saved-cabbage.jpg" alt="A Signal account connected to the Chatbot Admin Console through Beeper" loading="lazy"></a>
+          <div>
+            <a class="shot" href="./assets/signal-console-saved-cabbage.jpg"><img src="./assets/signal-console-saved-cabbage.jpg" alt="A Signal account connected to the Chatbot Admin Console through Beeper" loading="lazy"></a>
+            <p class="ai"><strong>ArchiveBox AI Bot</strong> <a href="#trusted">Connect ArchiveBox AI Bot</a> with a separate network account and select its chats.</p>
+          </div>
         </section>
         <section class="install-panel" id="email" aria-labelledby="tab-email">
           <div>
             <h3>Email</h3>
             <ol>
-              <li>Choose <strong>Email</strong> for inbound capture. Enter a dedicated mailbox address, app password and IMAP server. Select <strong>Save &amp; connect</strong>.</li>
-              <li>Forward a message or CC the mailbox. ArchiveBox Bot saves links from the subject, message body and quoted replies.</li>
-              <li>Check <strong>Activity</strong> for saved URLs. To ask questions about them, use ArchiveBox Agent or a connected chat app.</li>
+              <li>Choose a dedicated mailbox. For Gmail, enable <a href="https://support.google.com/accounts/answer/185833" target="_blank" rel="noreferrer">2-Step Verification</a>, open <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noreferrer">App passwords</a>, name the app <strong>ArchiveBox Bot</strong> and select <strong>Create</strong>. Copy the generated password.</li>
+              <li>Open <a href="http://localhost:5798/#connections" target="_blank" rel="noreferrer">Connections</a> → <strong>Email</strong>. Enter <strong>Mailbox email address</strong>, <strong>Mailbox app password</strong> and <strong>IMAP server</strong>. Use <code>imap.gmail.com</code> with TLS on port <code>993</code> for Gmail, or see <a href="https://support.apple.com/en-us/102525" target="_blank" rel="noreferrer">iCloud</a> and <a href="https://www.fastmail.help/hc/en-us/articles/1500000278342-Server-names-and-ports" target="_blank" rel="noreferrer">Fastmail</a> settings.</li>
+              <li>To include older mail, check <strong>Import existing emails on first connection</strong>. Choose <strong>Save &amp; connect</strong>.</li>
+              <li>Forward an email containing a link or CC the mailbox. After the next 30-second check, look for <strong>URLs saved</strong> under Email and open the snapshot in ArchiveBox.</li>
             </ol>
             <a href="https://github.com/ArchiveBox/archivebox-chat-bot#%EF%B8%8F-email">Email setup screenshots ↗</a>
           </div>
-          <a class="shot" href="./assets/email-agentmail-saved-cabbage.jpg"><img src="./assets/email-agentmail-saved-cabbage.jpg" alt="Email capture activity with saved URL counts" loading="lazy"></a>
+          <div>
+            <a class="shot" href="./assets/email-agentmail-saved-cabbage.jpg"><img src="./assets/email-agentmail-saved-cabbage.jpg" alt="Email capture activity with saved URL counts" loading="lazy"></a>
+            <p class="ai"><strong>ArchiveBox AI Bot</strong> To ask about links saved from email, open <a href="#agent">Agent</a> or message <strong>ArchiveBox AI Bot</strong> in a connected chat.</p>
+          </div>
         </section>
       </div>
-      <div class="followup">
+      <div class="followup" id="trusted">
         <h3>Give trusted people access to Agent</h3>
-        <p>In the console, choose <strong>ArchiveBox AI Bot</strong> and check <strong>Connect this bot</strong>. Enter the second account’s credentials and select <strong>Save &amp; connect</strong>. Under <strong>Trusted people</strong>, select who can run tasks. Add optional instructions in <strong>Agent preferences</strong>.</p>
-        <p>DM the AI bot or mention it in a thread. Follow up in the same conversation and open <strong>Agent</strong> in ArchiveBox to review the session and tool results.</p>
+        <p>On the saved <a href="http://localhost:5798/#connections">connection</a>, select <strong>ArchiveBox AI Bot</strong>. Check <strong>Connect this bot</strong>, enter the second bot’s credentials and select <strong>Save &amp; connect</strong>.</p>
+        <p>Send the AI bot a DM so your name appears in the console. Reopen <strong>ArchiveBox AI Bot → Trusted people → People who can use the AI bot</strong>, select your name and choose <strong>Save &amp; connect</strong>.</p>
+        <p>Ask the bot “Which links did I save today? Check for failed captures.” Follow up in the same conversation or open <strong>Agent</strong> in ArchiveBox to review the results. Set recurring instructions in <a href="http://localhost:5798/#settings">Settings → Agent preferences</a>.</p>
+      </div>
+    </section>
+    <section id="tools">
+      <p class="eyebrow">03 &nbsp; / &nbsp; MCP server · SKILL.md · Rules Engine</p>
+      <h2>Use your own agent and automate tasks</h2>
+      <div class="tools">
+        <article id="mcp">
+          <h3><a href="https://github.com/ArchiveBox/ArchiveBox/tree/dev/archivebox/mcp#usage">ArchiveBox MCP server ↗</a></h3>
+          <p>Give your MCP client tools to search snapshots, start crawls and export archives. Choose <strong>stdio</strong>, set the working directory to your collection and run <code>archivebox mcp</code>.</p>
+          <blockquote>Find snapshots tagged webb and export them as a WACZ file.</blockquote>
+        </article>
+        <article id="skill">
+          <h3><a href="https://github.com/ArchiveBox/ArchiveBox/blob/dev/skills/archivebox/SKILL.md">SKILL.md ↗</a></h3>
+          <p>Give a coding agent the ArchiveBox CLI and API instructions. Save <a href="https://raw.githubusercontent.com/ArchiveBox/ArchiveBox/dev/skills/archivebox/SKILL.md">SKILL.md</a> in its <code>skills/archivebox/</code> directory and ask it to use the ArchiveBox skill.</p>
+          <blockquote>Use the ArchiveBox skill to show me which crawls are still running.</blockquote>
+        </article>
+        <article id="rules">
+          <h3><a href="http://admin.archivebox.localhost:5797/admin/rules/">Rules Engine ↗</a></h3>
+          <p>Ask Agent to draft a rule for a recurring task. In <strong>Admin → Rules Engine → New rule</strong>, choose an event, filter and action. Check the matches with <strong>Preview</strong> before selecting <strong>Save rule</strong>.</p>
+          <blockquote>Before capture, tag every snapshot in my Research folder with <strong>review</strong>.</blockquote>
+        </article>
       </div>
     </section>
   </main>
@@ -237,6 +315,7 @@ docker compose up -d</code><button type="button" hidden>Copy</button></pre>
     <p>ArchiveBox Agent</p>
     <div>
       <a href="https://github.com/ArchiveBox/ArchiveBox/tree/dev/archivebox/mcp">MCP setup</a>
+      <a href="https://github.com/ArchiveBox/archivebox-chat-bot">Chatbot on GitHub</a>
       <a href="https://github.com/ArchiveBox/archivebox-chat-bot#groups--commands">Chat commands</a>
       <a href="https://github.com/ArchiveBox/archivebox-chat-bot#privacy-policy">Bot privacy</a>
       <a href="https://zulip.archivebox.io/">Community chat</a>

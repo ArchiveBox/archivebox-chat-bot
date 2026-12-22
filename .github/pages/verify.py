@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -156,12 +156,26 @@ def verify(output, evidence):
                         expect(tab).to_have_attribute("aria-selected", "true")
                         expect(page.get_by_role("tabpanel")).to_have_count(1)
                         expect(page.get_by_role("tabpanel")).to_have_id(tab.get_attribute("aria-controls"))
+                        steps = page.get_by_role("tabpanel").locator("ol")
+                        expect(steps.locator('a[href^="https://"]').first).to_be_visible()
+                        expect(steps.locator('a[href="http://localhost:5798/#connections"]')).to_be_visible()
                         assert page.evaluate(
                             "document.documentElement.scrollWidth <= document.documentElement.clientWidth"
                         )
                     page.keyboard.press("ArrowRight")
                     expect(tabs.first).to_be_focused()
                     expect(page.get_by_role("tabpanel")).to_have_id("slack")
+                    # The two Slack apps have different scopes and events. A link to
+                    # the apps dashboard alone leaves users to configure these by hand.
+                    for bot in ("ArchiveBox Bot", "ArchiveBox AI Bot"):
+                        link = page.get_by_role("link", name=f"Create {bot} in Slack")
+                        url = urlsplit(link.get_attribute("href"))
+                        assert (url.scheme, url.netloc, url.path) == ("https", "api.slack.com", "/apps")
+                        query = parse_qs(url.query)
+                        assert query["new_app"] == ["1"]
+                        definition = json.loads(query["manifest_json"][0])
+                        assert definition["display_information"]["name"] == bot
+                        assert definition["settings"]["socket_mode_enabled"]
                     menu.locator("summary").click()
                     menu.locator('.abx-agent-row a[href$="#signal"]').click()
                     expect(menu).not_to_have_attribute("open", "")
