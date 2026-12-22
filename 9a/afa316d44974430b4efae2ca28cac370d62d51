@@ -1,0 +1,23 @@
+.github/pages/nav.html
+  s_b04ac69eb66b2e::t_05edb984e95561 3-4
+publicsite/styles.css
+  s_b04ac69eb66b2e::t_05edb984e95561 180-184
+.github/pages/verify.py
+  s_b04ac69eb66b2e::t_574e23be4f505d 135-137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9aafa316d44974430b4efae2ca28cac370d62d51",
+  "prompts": {},
+  "sessions": {
+    "s_b04ac69eb66b2e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29d20-a616-7503-9762-3436572eee9f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
