@@ -132,6 +132,9 @@ def verify(output, evidence):
                     expect(page.locator(".abx-footer")).to_have_count(1)
                     expect(page.locator(".abx-footer-column")).to_have_count(3)
                     expect(header.locator(".abx-cta")).to_be_visible()
+                    expect(header.locator(".abx-cta")).to_have_attribute(
+                        "href", "https://github.com/ArchiveBox/archivebox-chat-bot"
+                    )
                     menu = header.locator(".abx-apps")
                     menu.locator("summary").focus()
                     page.keyboard.press("Enter")
