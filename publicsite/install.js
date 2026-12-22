@@ -53,6 +53,22 @@
   selectTab(0);
   selectHash();
   window.addEventListener('hashchange', selectHash);
+
+  // The shared Apps menu links to this site by its public URL. Resolve its
+  // platform links locally so the menu also closes when reselecting a tab.
+  const menu = document.querySelector('.abx-apps');
+  menu.querySelectorAll('.abx-agent-row a[href*="#"]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const index = tabs.findIndex(tab => tab.hash === link.hash);
+      if (index < 0) return;
+      event.preventDefault();
+      menu.open = false;
+      history.pushState(null, '', link.hash);
+      selectHash();
+      tabs[index].focus({ preventScroll: true });
+    });
+  });
 })();
 
 const copy = document.querySelector('pre button');
