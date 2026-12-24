@@ -141,7 +141,11 @@ def render_homepage_metadata(output, config):
         "name": "ArchiveBox",
         "url": "https://archivebox.io/",
         "logo": "https://archivebox.io/assets/icon.png",
-        "sameAs": ["https://github.com/ArchiveBox", "https://x.com/ArchiveBoxApp", "https://www.linkedin.com/company/archivebox/"],
+        "sameAs": [
+            "https://github.com/ArchiveBox",
+            "https://x.com/ArchiveBoxApp",
+            "https://www.linkedin.com/company/archivebox/",
+        ],
     }
     publisher = {"@id": organization["@id"]}
     website = {"@type": "WebSite", "@id": base + "#website", "url": base, "name": "ArchiveBox", "publisher": publisher}
@@ -218,7 +222,7 @@ def render(output, source=None, baseurl=""):
         + entries
         + "</urlset>\n"
     )
-    (output / "robots.txt").write_text(f'User-agent: *\nAllow: /\n\nSitemap: {config["url"]}sitemap.xml\n')
+    (output / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {config['url']}sitemap.xml\n")
     # Site build provenance is independent of all original screenshot manifests.
     provenance_path = output / "build.json"
     provenance = json.loads(provenance_path.read_text()) if provenance_path.exists() else {}
