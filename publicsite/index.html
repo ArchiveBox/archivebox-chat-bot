@@ -293,14 +293,14 @@ docker compose up -d</code><button type="button" hidden>Copy</button></pre>
       <h2>Use your own agent and automate tasks</h2>
       <div class="tools">
         <article id="mcp">
-          <h3><a href="https://github.com/ArchiveBox/ArchiveBox/tree/dev/archivebox/mcp#usage">ArchiveBox MCP server ↗</a></h3>
-          <p>Give your MCP client tools to search snapshots, start crawls and export archives. Choose <strong>stdio</strong>, set the working directory to your collection and run <code>archivebox mcp</code>.</p>
-          <blockquote>Find snapshots tagged webb and export them as a WACZ file.</blockquote>
+          <h3><a href="https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/mcp/README.md#usage">ArchiveBox MCP server ↗</a></h3>
+          <p>Connect ChatGPT or Claude to your archives. Ask to open ArchiveBox settings, scan a QR code or enter the server URL, then sign in as a superuser. Other MCP clients can use <code>/api/v1/mcp</code>.</p>
+          <blockquote>Which pages did I save across my servers this week?</blockquote>
         </article>
         <article id="skill">
-          <h3><a href="https://github.com/ArchiveBox/ArchiveBox/blob/dev/skills/archivebox/SKILL.md">SKILL.md ↗</a></h3>
-          <p>Give a coding agent the ArchiveBox CLI and API instructions. Save <a href="https://raw.githubusercontent.com/ArchiveBox/ArchiveBox/dev/skills/archivebox/SKILL.md">SKILL.md</a> in its <code>skills/archivebox/</code> directory and ask it to use the ArchiveBox skill.</p>
-          <blockquote>Use the ArchiveBox skill to show me which crawls are still running.</blockquote>
+          <h3><a href="https://github.com/ArchiveBox/ArchiveBox/blob/dev/skills/archivebox/SKILL.md">ArchiveBox skills ↗</a></h3>
+          <p>Choose the <a href="https://github.com/ArchiveBox/ArchiveBox/blob/dev/skills/archivebox/SKILL.md">ArchiveBox skill</a> to manage a collection or the <a href="https://github.com/ArchiveBox/abx-dl/blob/main/skills/abx-dl/SKILL.md">abx-dl skill</a> to save pages to a directory. For development, see the <a href="https://github.com/ArchiveBox/ArchiveBox/blob/dev/AGENTS.md">ArchiveBox</a> and <a href="https://github.com/ArchiveBox/abx-dl/blob/main/AGENTS.md">abx-dl</a> contributor guides.</p>
+          <blockquote>Which crawls are still running, and which pages failed?</blockquote>
         </article>
         <article id="rules">
           <h3><a href="http://admin.archivebox.localhost:5797/admin/rules/">Rules Engine ↗</a></h3>
